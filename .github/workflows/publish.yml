@@ -1,0 +1,61 @@
+# Publishes to npm when a release tag (vX.Y.Z) is pushed, through npm Trusted
+# Publishing: no token is stored anywhere. npm accepts the upload only from
+# this repository, this workflow file and the `npm` environment, once the
+# package's Trusted Publisher is set on npmjs.com (after the first publish).
+name: Publish to npm
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest # Don-Bot v0.6.0 asks for Bun >= 1.4
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test tests/unit
+      - name: Fetch an unpatched Don-Bot v0.6.0
+        run: bun scripts/fetch-donbot.ts
+      - name: Integration tests against Don-Bot
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@local.invalid"
+          export PATH="$PWD/.donbot/don-bot/node_modules/.bin:$PATH"
+          bun test tests/integration
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/@supersemantics/vsl-donbot
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      # Trusted Publishing needs npm >= 11.5.1, which ships with Node 24.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Check the tag matches the version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match version $version in package.json"; exit 1
+          fi
+      - run: bun install --frozen-lockfile
+      # prepublishOnly runs typecheck, unit tests and the build.
+      - run: npm publish --access public

@@ -14,14 +14,21 @@ Don-Bot already checks each agent's work thoroughly: worktrees, the code gate, t
 
 ## Use it
 
+```sh
+bun add @supersemantics/vsl-donbot   # or: npm install @supersemantics/vsl-donbot
+```
+
 Don-Bot's packages are private workspace packages, not on npm, so you **pass them in** from your Don-Bot checkout:
 
 ```ts
+import { fileURLToPath } from 'node:url';
 import * as spine from '@don-bot/spine';
 import * as team from '@don-bot/team';
 import { createVslDonBot } from '@supersemantics/vsl-donbot';
 
-const vsl = createVslDonBot({ spine, team, pack: 'policies/auth-authz-together.policy.json' });
+// The example policy ships with the package; use your own pack's path instead.
+const pack = fileURLToPath(import.meta.resolve('@supersemantics/vsl-donbot/policies/auth-authz-together.policy.json'));
+const vsl = createVslDonBot({ spine, team, pack });
 
 // Run a goal on its own branch, then let the gate decide whether it reaches main.
 const { gate, session } = await vsl.withGovernedGoal({ repoDir, goalId: 'support-accounts' }, async () =>

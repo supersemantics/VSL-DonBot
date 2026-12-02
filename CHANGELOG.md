@@ -2,7 +2,7 @@
 
 What changed in each release, and why. Newest first.
 
-## 0.1.0 (unreleased): first version
+## 0.1.0 (2026-12-03): first version
 
 **Before:** VSL governance for Don-Bot existed only as a proof of concept inside a patched fork of Don-Bot, driven by its own scripts.
 
@@ -20,5 +20,11 @@ Tests:
 - 43 integration tests and 3 end-to-end tests, all against an unpatched Don-Bot v0.6.0 checkout
 
 Licensed Apache-2.0, the same as Don-Bot.
+
+Packaging:
+- Ships `dist/` (ES modules, type declarations, and source maps that include the sources), `policies/` and `NOTICE`.
+- Exports `./policies/*`, so `import.meta.resolve('@supersemantics/vsl-donbot/policies/auth-authz-together.policy.json')` finds the example policy.
+- Publishing from a `vX.Y.Z` tag goes through npm Trusted Publishing (`.github/workflows/publish.yml`).
+- The packed tarball was smoke-tested in a clean project under Node 24 and Bun 1.4.
 
 **Why:** so a Don-Bot user can adopt goal-level governance and verifiable evidence without forking Don-Bot.
