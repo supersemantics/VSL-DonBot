@@ -1,6 +1,6 @@
 {
   "name": "@supersemantics/vsl-donbot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Don-Bot adapter for VSL (VERBA Specification Language): a goal-level Cluster Pre-Node gate in front of main, bound approvals, and hash-chained evidence, implementing vsl-core's VSLAdapter conformance contract.",
   "license": "Apache-2.0",
   "repository": {

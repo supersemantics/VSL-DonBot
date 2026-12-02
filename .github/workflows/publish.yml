@@ -15,7 +15,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest # Don-Bot v0.6.0 asks for Bun >= 1.4
@@ -41,15 +41,16 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      # Trusted Publishing needs npm >= 11.5.1, which ships with Node 24.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
+      # Trusted Publishing needs npm >= 11.5.1.
+      - run: npm install -g npm@latest && npm --version
       - name: Check the tag matches the version
         run: |
           version=$(node -p "require('./package.json').version")

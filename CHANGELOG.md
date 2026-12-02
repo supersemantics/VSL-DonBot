@@ -2,6 +2,16 @@
 
 What changed in each release, and why. Newest first.
 
+## 0.1.1 (2026-12-03): first release published from GitHub
+
+**Before:** 0.1.0 was published by hand. The workflows used `actions/checkout@v4` and `actions/setup-node@v4`, which run on Node 20, and GitHub has deprecated that.
+
+**After:** releases are published by `.github/workflows/publish.yml` through npm Trusted Publishing when a `vX.Y.Z` tag is pushed. The workflow installs the latest npm, which Trusted Publishing needs. The workflows use `checkout@v7` and `setup-node@v7`, which run on Node 24.
+
+The package code is the same as 0.1.0.
+
+**Why:** to validate the Trusted Publisher connection on npm, so later releases need no token and no manual `npm publish`.
+
 ## 0.1.0 (2026-12-03): first version
 
 **Before:** VSL governance for Don-Bot existed only as a proof of concept inside a patched fork of Don-Bot, driven by its own scripts.
