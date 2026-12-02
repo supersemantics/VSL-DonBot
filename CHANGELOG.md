@@ -1,0 +1,22 @@
+# Changelog
+
+What changed in each release, and why. Newest first.
+
+## 0.1.0 (unreleased): first version
+
+**Before:** VSL governance for Don-Bot existed only as a proof of concept inside a patched fork of Don-Bot, driven by its own scripts.
+
+**After:** a package that works with **unpatched** Don-Bot v0.6.0. You pass in Don-Bot's own `spine` and `team` modules, because they are not on npm.
+
+What it provides:
+- `createVslDonBot().withGovernedGoal()`: runs a goal on a goal branch, records Don-Bot's results as evidence, and lets the Cluster Pre-Node gate decide whether the goal reaches `main`. Approval cards go in Don-Bot's Decision Deck.
+- Policy packs.
+- Bound push approvals, implemented in the package rather than as a patch to Don-Bot.
+- A hash-chained ledger, an exporter that cross-checks git and Don-Bot's database, a verifier and an HTML report.
+- `DonBotAdapter`, clean against vsl-core's conformance suite.
+
+Tests:
+- 32 unit tests
+- 43 integration tests and 3 end-to-end tests, all against an unpatched Don-Bot v0.6.0 checkout
+
+**Why:** so a Don-Bot user can adopt goal-level governance and verifiable evidence without forking Don-Bot.

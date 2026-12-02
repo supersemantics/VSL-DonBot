@@ -1,0 +1,35 @@
+# Typecheck, unit tests, and integration tests against an unpatched Don-Bot v0.6.0.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest # Don-Bot v0.6.0 asks for Bun >= 1.4
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test tests/unit
+      - name: Fetch an unpatched Don-Bot v0.6.0
+        run: bun scripts/fetch-donbot.ts
+      - name: Integration tests against Don-Bot
+        run: |
+          git config --global user.name "CI"
+          git config --global user.email "ci@local.invalid"
+          export PATH="$PWD/.donbot/don-bot/node_modules/.bin:$PATH"
+          bun test tests/integration
+      - name: Quickstart example
+        run: |
+          export PATH="$PWD/.donbot/don-bot/node_modules/.bin:$PATH"
+          bun examples/quickstart.ts
+      - run: bun run build

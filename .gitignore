@@ -1,0 +1,10 @@
+node_modules/
+dist/
+# A clean Don-Bot v0.6.0 checkout for integration tests (scripts/fetch-donbot.ts)
+.donbot/
+# Demo run output
+.vsl-runs/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store

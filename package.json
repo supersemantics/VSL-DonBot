@@ -1,0 +1,58 @@
+{
+  "name": "@supersemantics/vsl-donbot",
+  "version": "0.1.0",
+  "description": "Don-Bot adapter for VSL (VERBA Specification Language): a goal-level Cluster Pre-Node gate in front of main, bound approvals, and hash-chained evidence, implementing vsl-core's VSLAdapter conformance contract.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/supersemantics/VSL-DonBot.git"
+  },
+  "homepage": "https://github.com/supersemantics/VSL-DonBot#readme",
+  "bugs": {
+    "url": "https://github.com/supersemantics/VSL-DonBot/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "policies"
+  ],
+  "engines": {
+    "node": ">=22.19.0",
+    "bun": ">=1.4.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test tests/unit",
+    "test:integration": "bun test tests/integration",
+    "donbot": "bun scripts/fetch-donbot.ts",
+    "prepublishOnly": "bun run typecheck && bun run test && bun run build"
+  },
+  "dependencies": {
+    "@supersemantics/vsl-core": ">=0.3.0 <0.4.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.0"
+  },
+  "keywords": [
+    "governance",
+    "ai-safety",
+    "multi-agent",
+    "don-bot",
+    "vsl",
+    "verba"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
