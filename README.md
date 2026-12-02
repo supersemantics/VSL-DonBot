@@ -82,4 +82,4 @@ Don-Bot's code gate calls `oxlint` and `oxfmt` by name: put `.donbot/don-bot/nod
 
 ## Licence
 
-MIT. Don-Bot is Apache-2.0 and is not included in this package.
+Apache-2.0, the same as Don-Bot. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Don-Bot is not included in this package; you pass in your own checkout's modules. `@supersemantics/vsl-core` is MIT.

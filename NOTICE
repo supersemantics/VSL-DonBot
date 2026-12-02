@@ -1,0 +1,10 @@
+vsl-donbot (@supersemantics/vsl-donbot)
+Copyright 2026 Super Semantics
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This package works with Don-Bot (github.com/aegntic/don-bot, Apache-2.0,
+Copyright 2026 aegntic.ai) but does not include or modify any of its code:
+callers pass in Don-Bot's own modules.
+
+It depends on @supersemantics/vsl-core (MIT).

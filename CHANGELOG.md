@@ -19,4 +19,6 @@ Tests:
 - 32 unit tests
 - 43 integration tests and 3 end-to-end tests, all against an unpatched Don-Bot v0.6.0 checkout
 
+Licensed Apache-2.0, the same as Don-Bot.
+
 **Why:** so a Don-Bot user can adopt goal-level governance and verifiable evidence without forking Don-Bot.

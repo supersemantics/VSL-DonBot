@@ -2,7 +2,7 @@
   "name": "@supersemantics/vsl-donbot",
   "version": "0.1.0",
   "description": "Don-Bot adapter for VSL (VERBA Specification Language): a goal-level Cluster Pre-Node gate in front of main, bound approvals, and hash-chained evidence, implementing vsl-core's VSLAdapter conformance contract.",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/supersemantics/VSL-DonBot.git"
@@ -22,7 +22,8 @@
   },
   "files": [
     "dist",
-    "policies"
+    "policies",
+    "NOTICE"
   ],
   "engines": {
     "node": ">=22.19.0",
