@@ -10,7 +10,7 @@ Don-Bot already checks each agent's work thoroughly: worktrees, the code gate, t
 
 - **Judge what agents change together.** Three specialists can each pass the code gate while together they lengthen sessions *and* widen who can edit accounts, a privilege change no one approved.
 - **Bind an approval to exactly what was approved.** Commits added afterwards, or a later push, shouldn't ride on it.
-- **Prove afterwards what happened.** Don-Bot's event log has no record of merges, and its rows can be edited.
+- **Prove afterwards what happened.** Don-Bot v0.6.0 has no dedicated merge or code-gate event kinds. The verifier checks git history and compares event rows with earlier exports.
 
 ## Use it
 
@@ -60,7 +60,7 @@ Try it without a model: `bun scripts/fetch-donbot.ts && bun examples/quickstart.
 | **Cluster Pre-Node gate** (`gateGoalMerge`) | Allows the goal (merging the exact commit it hashed), holds it (opening a Decision Deck card keyed to the hash), or denies it. Approvals count only from an authorised owner turn, only for that hash, and only once. | `createDecisionCard`, `listDecisionCards`, `isTurnAuthorized`, `withWriterLease` |
 | **Push approvals** (`requestPushApproval`, `checkPushApproved`) | Approval bound to one commit, usable once | Decision Deck, owner turns |
 | **Evidence** (`EvidenceRecorder`) | A vsl-core hash-chained ledger (`.don/vsl-ledger.jsonl`) of handovers, Don-Bot code-gate verdicts (recorded, never re-run), holds, approvals and merges | the results of `runTeamGoal` |
-| **Exporter + verifier** (`exportEvidence`, `verifyRepo`, `renderReport`) | An independent check against **git** and Don-Bot's `don_events` and cards, fingerprinted. Verdicts: Allowed, Approved, Held, Denied, Superseded, **Ungoverned** (no gate on record) or **Violation** (ran after a gate said no). | `openDonDb` |
+| **Exporter + verifier** (`exportEvidence`, `verifyRepo`, `renderReport`) | An independent check against **git** and Don-Bot's `don_events` and cards, fingerprinted. Verdicts: Allowed, Approved, Held, Denied, Superseded, **No VSL decision recorded** (API value `UNGOVERNED`) or **Violation** (ran after a gate said no). | `openDonDb` |
 | **`DonBotAdapter`** | vsl-core's `VSLAdapter`; `runConformanceSuite` reports no failures | nothing |
 
 ## Not in this version
