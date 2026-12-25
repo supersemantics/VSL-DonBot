@@ -19,6 +19,7 @@ import {
   type Invariant,
   InvariantViolation,
   type PreNode,
+  requireBoolean,
   type VSLAdapter,
 } from '@supersemantics/vsl-core';
 
@@ -49,7 +50,7 @@ export class DonBotAdapter implements VSLAdapter {
 
   compileInvariant(invariant: Invariant): CompiledGate {
     return async (candidateInput: unknown): Promise<void> => {
-      const holds = await invariant.rule(candidateInput);
+      const holds = requireBoolean(await invariant.rule(candidateInput), `Invariant "${invariant.name}" rule`);
       if (!holds) {
         const terminalStateName = invariant.onViolation !== null ? invariant.onViolation.name : null;
         let reason = `Invariant "${invariant.name}" violated`;

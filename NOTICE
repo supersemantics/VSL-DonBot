@@ -7,4 +7,4 @@ This package works with Don-Bot (github.com/aegntic/don-bot, Apache-2.0,
 Copyright 2026 aegntic.ai) but does not include or modify any of its code:
 callers pass in Don-Bot's own modules.
 
-It depends on @supersemantics/vsl-core (MIT).
+It depends on @supersemantics/vsl-core (Apache-2.0).

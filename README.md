@@ -70,7 +70,7 @@ Try it without a model: `bun scripts/fetch-donbot.ts && bun examples/quickstart.
 ## Compatibility
 
 - **Don-Bot:** v0.6.0 (release commit `269e662c`), unpatched.
-- **`@supersemantics/vsl-core`:** `>=0.3.0 <0.4.0`.
+- **`@supersemantics/vsl-core`:** `>=0.4.0 <0.5.0`.
 - **Runtimes:** Bun ≥ 1.4 (Don-Bot's runtime), or Node ≥ 22.19. git is required.
 - **On Windows:** keep `core.autocrlf=false` in the governed repo, because Don-Bot's code gate checks formatting.
 
@@ -89,4 +89,4 @@ Don-Bot's code gate calls `oxlint` and `oxfmt` by name: put `.donbot/don-bot/nod
 
 ## Licence
 
-Apache-2.0, the same as Don-Bot. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Don-Bot is not included in this package; you pass in your own checkout's modules. `@supersemantics/vsl-core` is MIT.
+Apache-2.0, the same as Don-Bot. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Don-Bot is not included in this package; you pass in your own checkout's modules. `@supersemantics/vsl-core` is Apache-2.0 too.

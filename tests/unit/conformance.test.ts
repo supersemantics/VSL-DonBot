@@ -46,4 +46,12 @@ describe('DonBotAdapter', () => {
     const gate = new DonBotAdapter().compileInvariant(invariant);
     await expect(gate({})).rejects.toBeInstanceOf(InvariantViolation);
   });
+
+  test('a compiled Invariant gate refuses an answer that is not true or false', async () => {
+    for (const answer of ['false', 'yes', 1, 0, null]) {
+      const rule = (async () => answer) as unknown as () => Promise<boolean>;
+      const gate = new DonBotAdapter().compileInvariant(new Invariant({ name: 'no-secrets', description: 'demo', rule }));
+      await expect(gate({})).rejects.toBeInstanceOf(TypeError);
+    }
+  });
 });

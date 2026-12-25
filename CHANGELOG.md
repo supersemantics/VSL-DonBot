@@ -2,6 +2,14 @@
 
 What changed in each release, and why. Newest first.
 
+## 0.2.0 (2026-12-25): works with @supersemantics/vsl-core 0.4
+
+**Before:** `DonBotAdapter` read an Invariant rule's answer by truthiness, so a rule that returned the text `"false"` passed. The package required `@supersemantics/vsl-core` `>=0.3.0 <0.4.0`.
+
+**After:** a rule must return `true` or `false`, checked with vsl-core's own `requireBoolean`. Anything else throws a `TypeError`, and the guarded step does not run. The package requires `>=0.4.0 <0.5.0`, the version that agrees with the Python vsl-core 0.6: a gate only covers actions by the same agent, and new ledger entries are written as schema `1.1`. Ledgers written by earlier versions still load and verify.
+
+**Upgrading:** a rule that returns `0`, `1`, `null` or text must return `true` or `false`.
+
 ## 0.1.1 (2026-12-03): first release published from GitHub
 
 **Before:** 0.1.0 was published by hand. The workflows used `actions/checkout@v4` and `actions/setup-node@v4`, which run on Node 20, and GitHub has deprecated that.
